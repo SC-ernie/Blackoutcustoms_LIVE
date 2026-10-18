@@ -109,7 +109,13 @@
     .checks{display:grid;gap:12px;margin-top:24px}.check{display:flex;gap:11px;align-items:flex-start;color:#d5d8dd}.check i{font-style:normal;color:var(--red-2);font-weight:900}
     .service-banner{border:1px solid #2c3139;border-radius:22px;padding:32px;background:radial-gradient(circle at 85% 50%,rgba(212,17,24,.19),transparent 30%),#0c0f13;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .service-banner h3{font-size:1.8rem;margin:0 0 8px}.service-banner p{margin:0;color:#9da4ae;max-width:680px}
-    .quote{padding-bottom:100px}
+    .contact-section{padding:18px 0 90px}
+    .contact-box{border:1px solid #303640;border-radius:24px;padding:clamp(24px,5vw,48px);background:radial-gradient(circle at 90% 10%,rgba(212,17,24,.15),transparent 38%),linear-gradient(135deg,#11151a,#090b0e)}
+    .contact-box h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1;letter-spacing:-.035em;text-transform:uppercase;margin:0 0 14px}
+    .contact-box p{color:#b3bac4;max-width:670px;margin:0 0 26px}
+    .contact-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .contact-email{color:#e7eaee;display:inline-block;margin-top:18px;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:#666;text-underline-offset:5px}
+    .quote{padding-bottom:44px}
     .quote-box{display:grid;grid-template-columns:1fr .9fr;gap:34px;border:1px solid #2b3038;border-radius:24px;padding:38px;background:linear-gradient(135deg,#0e1115,#090b0e)}
     .quote-box h2{font-size:clamp(2.2rem,5vw,4.2rem);line-height:1;margin:0 0 16px;text-transform:uppercase}.quote-box p{color:#9da4ae;max-width:600px}
     .quote-card{border:1px solid #2c3139;background:#11141a;border-radius:18px;padding:24px}
@@ -129,6 +135,7 @@
         <a href="#shades">Shades</a>
         <a href="#residential">Residential</a>
         <a href="#service">Service Area</a>
+        <a href="#contact">Contact</a>
       </div>
       <a class="btn btn-primary" href="#quote">Get a Quote</a>
     </div>
@@ -279,8 +286,24 @@
               <textarea id="quoteNotes" placeholder="Mobile service, which windows, questions, etc."></textarea>
             </div>
             <button class="btn btn-primary" type="button" id="instagramQuote">Copy Quote & Open Instagram ↗</button>
+            <button class="btn btn-ghost" type="button" id="emailQuote">Email These Quote Details ↗</button>
             <p class="quote-help" id="quoteStatus">Your message will be copied so you can paste it directly into the DM.</p>
           </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-box">
+          <div class="eyebrow"><span class="dot"></span> Contact Blackout Customs</div>
+          <h2 id="contact-title">Questions? Let's talk tint.</h2>
+          <p>Need help choosing a film, getting a quote, or checking service availability? Reach out on Instagram or email us directly.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://instagram.com/blackout_customzz" target="_blank" rel="noopener noreferrer">Message on Instagram ↗</a>
+            <a class="btn btn-ghost" href="mailto:blackoutcustoms2@gmail.com?subject=Blackout%20Customs%20Website%20Inquiry">Email Blackout Customs ↗</a>
+          </div>
+          <a class="contact-email" href="mailto:blackoutcustoms2@gmail.com">blackoutcustoms2@gmail.com</a>
         </div>
       </div>
     </section>
@@ -288,7 +311,7 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <span>© 2026 Blackout Customs. Demo website concept.</span>
+      <span>© 2026 Blackout Customs. All rights reserved.</span>
       <span>Automotive & Architectural Tint • Headlight Restoration</span>
     </div>
   </footer>
@@ -306,13 +329,23 @@
       label.textContent = shade + '%';
     }));
 
-    document.getElementById('instagramQuote').addEventListener('click', async () => {
+    const getQuoteMessage = () => {
       const vehicle = document.getElementById('vehicle').value.trim();
       const service = document.getElementById('serviceType').value;
       const filmShade = document.getElementById('filmShade').value.trim();
       const notes = document.getElementById('quoteNotes').value.trim();
+      return `Hi Blackout Customs! I'd like a quote.\n\nVehicle: ${vehicle || 'Not specified'}\nService: ${service}\nFilm / Shade: ${filmShade || 'Not sure yet'}\nNotes: ${notes || 'None'}`;
+    };
+
+    document.getElementById('emailQuote').addEventListener('click', () => {
+      const subject = encodeURIComponent('Blackout Customs — Quote Request');
+      const body = encodeURIComponent(getQuoteMessage());
+      window.location.href = `mailto:blackoutcustoms2@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById('instagramQuote').addEventListener('click', async () => {
       const status = document.getElementById('quoteStatus');
-      const message = `Hi Blackout Customs! I'd like a quote.\n\nVehicle: ${vehicle || 'Not specified'}\nService: ${service}\nFilm / Shade: ${filmShade || 'Not sure yet'}\nNotes: ${notes || 'None'}`;
+      const message = getQuoteMessage();
 
       try {
         await navigator.clipboard.writeText(message);
